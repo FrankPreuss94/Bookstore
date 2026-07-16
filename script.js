@@ -1,12 +1,12 @@
 function renderBooksCards() {
     let booksCardsRef = document.getElementById("books_section");
+    booksCardsRef.innerHTML = "";
     for (let booksIndex = 0; booksIndex < books.length; booksIndex++) {
         booksCardsRef.innerHTML += booksCardsTemplate(booksIndex);
     }
-
 }
 
-function renderBookComments(booksIndex) {
+function getBookComments(booksIndex) {
     let bookCommentsRef = ""
     for (let commentsIndex = 0; commentsIndex < books[booksIndex].comments.length; commentsIndex++) {
         bookCommentsRef += bookCommentsTemptlate(commentsIndex, booksIndex);
@@ -14,6 +14,21 @@ function renderBookComments(booksIndex) {
     return bookCommentsRef;
 }
 
+function addNewComment(booksIndex) {
+    let newCommentRef = document.getElementById(`new_comment_input${booksIndex}`);
+
+    if (newCommentRef.value != "") {
+        let newComment = {
+            name: "Guest",
+            comment: newCommentRef.value
+        }
+        books[booksIndex].comments.unshift(newComment);
+    }
+
+    renderBooksCards(booksIndex);
+    newCommentRef.value = "";
+
+}
 
 function booksCardsTemplate(booksIndex) {
     return /*html*/`
@@ -48,11 +63,12 @@ function booksCardsTemplate(booksIndex) {
             </div>
             <div class="bookcards_comments">
                 <h5>Kommentare:</h5>
-                ${renderBookComments(booksIndex)}
+                ${getBookComments(booksIndex)}
             </div>
             <div class="comment_input">
-                <input type="text">
-                <img src="./assets/icons/send_comment.png" alt="send comment">
+                <input id="new_comment_input${booksIndex}" type="text" placeholder="dein Kommentar">
+                <button onclick="addNewComment(${booksIndex})" class="send_comment_button"><img src="./assets/icons/send_comment.png" alt="send comment"></button>
+                
             </div>
         </div>
     `
