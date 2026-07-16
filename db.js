@@ -1,5 +1,89 @@
 let books = [
     {
+        "name": "Harry Potter und der Stein der Weisen",
+        "author": "J. K. Rowling",
+        "likes": 1250,
+        "liked": true,
+        "price": 19.99,
+        "publishedYear": 2005,
+        "genre": "Fantasy",
+        "comments": [
+            {
+                "name": "Leser123",
+                "comment": "Der Start in die Welt der Zauberer."
+            },
+            {
+                "name": "Bookworm84",
+                "comment": "Ein Klassiker"
+            }
+        ]
+    },
+    {
+        "name": "Achtsam morden",
+        "author": "Karsten Dusse",
+        "likes": 690,
+        "liked": true,
+        "price": 15.00,
+        "publishedYear": 2023,
+        "genre": "Thriller",
+        "comments": [
+            {
+                "name": "BuchLiebhaber",
+                "comment": "Sarkasmus meets Achtsamkeit"
+            },
+            {
+                "name": "Leseratte 44",
+                "comment": "Einfach lustig geschrieben"
+            },
+            {
+                "name": "Peter W.",
+                "comment": "Achtsamkeit in jeder Lebenslage"
+            }
+        ]
+    },
+    {
+        "name": "Der Schwarm",
+        "author": "Frank Schätzing",
+        "likes": 973,
+        "liked": false,
+        "price": 15.00,
+        "publishedYear": 2005,
+        "genre": "Romane",
+        "comments": [
+            {
+                "name": "GottaReadThemAll",
+                "comment": "Frank Schätzings bestes Werk"
+            },
+            {
+                "name": "Freddy",
+                "comment": "Spannend und so lehrreich"
+            },
+        ]
+    },
+    {
+        "name": "1984",
+        "author": "George Orwell",
+        "likes": 556,
+        "liked": false,
+        "price": 16.99,
+        "publishedYear": 1949,
+        "genre": "Dystopie",
+        "comments": [
+            {
+                "name": "Klausi",
+                "comment": "Die totale Überwachung"
+            },
+            {
+                "name": "Mima",
+                "comment": "Zurecht ein Klassiker!"
+            },
+        ]
+    },
+
+]
+
+let altBooks = [
+    {
         "name": "Die Geheimnisse des Ozeans",
         "author": "Clara Meer",
         "likes": 1250,
