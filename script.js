@@ -1,20 +1,70 @@
 function renderBooksCards() {
+    let booksCardsRef = document.getElementById("books_section");
+    for (let booksIndex = 0; booksIndex < books.length; booksIndex++) {
+        booksCardsRef.innerHTML += booksCardsTemplate(booksIndex);
+    }
 
 }
 
+function renderBookComments(booksIndex) {
+    let bookCommentsRef = ""
+    for (let commentsIndex = 0; commentsIndex < books[booksIndex].comments.length; commentsIndex++) {
+        bookCommentsRef += bookCommentsTemptlate(commentsIndex, booksIndex);
+    }
+    return bookCommentsRef;
+}
 
-function booksCardsTemplate() {
+
+function booksCardsTemplate(booksIndex) {
     return /*html*/`
         <div class="bookcard">
             <div class="bookcard_header">
-
+                <h3>${books[booksIndex].name}</h3>
+            </div>
+            <div class="bookcard_img">
+                <img src="./assets/icons/book.png" alt="Image of the book">
             </div>
             <div class="bookcard_infos">
-
+                <div class="price_tag">
+                    <h4>${books[booksIndex].price}</h4>
+                    <p>${books[booksIndex].likes}</p>
+                </div>
+                <div class="info_table">
+                    <table>
+                        <tr>
+                            <th>Author</th>
+                            <td>${books[booksIndex].author}</td>
+                        </tr>
+                        <tr>
+                            <th>Erscheinungsjahr</th>
+                            <td>${books[booksIndex].publishedYear}</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>${books[booksIndex].genre}</td>
+                        </tr>
+                    </table>
+                </div>
             </div>
             <div class="bookcards_comments">
-                
+                <h5>Kommentare:</h5>
+                ${renderBookComments(booksIndex)}
+            </div>
+            <div class="comment_input">
+                <input type="text">
+                <img src="./assets/icons/send_comment.png" alt="send comment">
             </div>
         </div>
+    `
+}
+
+function bookCommentsTemptlate(commentsIndex, booksIndex) {
+    return /*html*/`
+        <table class="comments_table">
+            <tr>
+                <th>${books[booksIndex].comments[commentsIndex].name}</th>
+                <td>${books[booksIndex].comments[commentsIndex].comment}</td>
+            </tr>
+        </table>
     `
 }

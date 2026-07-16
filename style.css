@@ -31,6 +31,15 @@ header {
 main {
     flex: 1;
     background-color: cornflowerblue;
+
+    .books_section {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        padding: 2rem;
+        gap: 2rem;
+    }
 }
 
 footer {

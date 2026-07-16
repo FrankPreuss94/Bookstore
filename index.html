@@ -5,14 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookstore</title>
+    <link rel="shortcut icon" href="./assets/icons/book.png" type="image/x-icon">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./styles/booksCards_Template.css">
 
     <script src="./script.js"></script>
     <script src="./db.js"></script>
 </head>
 
-<body>
+<body onload="renderBooksCards()">
     <header>
         <div class="logo_wrapper">
             <img src="./assets/icons/book.png" alt="bookstore logo">

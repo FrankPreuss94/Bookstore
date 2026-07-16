@@ -1,0 +1,71 @@
+.bookcard {
+    height: 500px;
+    width: 400px;
+
+    background-color: darkgreen;
+    border-radius: 25px;
+    border: 2px solid red;
+
+    padding: 1rem;
+}
+
+.bookcard_header {}
+
+.bookcard_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        height: 100px;
+        width: 100px;
+    }
+}
+
+.bookcard_infos {
+    .price_tag {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .info_table {
+        tr {
+            th {
+                text-align: start;
+                width: 150px;
+            }
+        }
+    }
+}
+
+.bookcards_comments {
+    height: 200px;
+    overflow-y: scroll;
+
+    .comments_table {
+        th {
+            text-align: start;
+            width: 150px;
+        }
+    }
+}
+
+.comment_input {
+    display: flex;
+    gap: 1rem;
+
+    input {
+        width: 85%;
+    }
+
+    img {
+        height: 30px;
+        width: 30px;
+    }
+}
+
+
+
+div {
+    border: 2px solid rgb(0, 4, 255);
+}
