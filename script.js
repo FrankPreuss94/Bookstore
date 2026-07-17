@@ -4,6 +4,7 @@ function renderBooksCards() {
     for (let booksIndex = 0; booksIndex < books.length; booksIndex++) {
         booksCardsRef.innerHTML += booksCardsTemplate(booksIndex);
         renderBookComments(booksIndex);
+        renderLikes(booksIndex);
     }
 }
 
@@ -15,6 +16,31 @@ function renderBookComments(booksIndex) {
     }
 }
 
+function renderLikes(booksIndex) {
+    let likesRef = document.getElementById(`likes${booksIndex}`)
+    let heartIcon = "";
+    if (books[booksIndex].liked) {
+        heartIcon = "heart_filled.png";
+    } else {
+        heartIcon = "heart_line.png";
+    }
+    likesRef.innerHTML = /*html*/`
+        <p>${books[booksIndex].likes}</p>
+        <button onclick="likeButton(${booksIndex})" class="like_button" id="like_button${booksIndex}"><img src="./assets/icons/${heartIcon}" alt="Like Button"></button>
+    `
+}
+
+function likeButton(booksIndex) {
+    if (books[booksIndex].liked) {
+        books[booksIndex].liked = false;
+        books[booksIndex].likes = books[booksIndex].likes - 1;
+    } else {
+        books[booksIndex].liked = true;
+        books[booksIndex].likes = books[booksIndex].likes + 1;
+    }
+    renderLikes(booksIndex);
+}
+
 function addNewComment(booksIndex) {
     let newCommentRef = document.getElementById(`new_comment_input${booksIndex}`);
     if (newCommentRef.value != "") {
@@ -24,7 +50,6 @@ function addNewComment(booksIndex) {
         }
         books[booksIndex].comments.unshift(newComment);
     }
-
     renderBookComments(booksIndex);
     newCommentRef.value = "";
 }
@@ -40,10 +65,8 @@ function booksCardsTemplate(booksIndex) {
             </div>
             <div class="bookcard_infos">
                 <div class="price_tag">
-                    <h4>${books[booksIndex].price}</h4>
-                    <div class="likes">    
-                        <p>${books[booksIndex].likes}</p>
-                        <button class="like_button" id="like_button"><img src="./assets/icons/heart_line.png" alt="Like Button"></button>
+                    <h4>${books[booksIndex].price} €</h4>
+                    <div class="likes" id="likes${booksIndex}" >    
                     </div>
                 </div>
                 <div class="info_table">
@@ -66,8 +89,6 @@ function booksCardsTemplate(booksIndex) {
             <div class="bookcards_comments">
                 <h4>Kommentare:</h4>
                 <div class="table_wrapper" id="comments_table${booksIndex}">
-                    <!-- hier ändern!!!!!!!!!!!!!!!!!!!! -->
-
                 </div>
             </div>
             <div class="comment_input">

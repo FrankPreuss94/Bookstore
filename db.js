@@ -33,7 +33,7 @@ let books = [
         "img": "./assets/img/achtsam_morden.png",
         "likes": 690,
         "liked": true,
-        "price": 15.00,
+        "price": 14.99,
         "publishedYear": 2023,
         "genre": "Thriller",
         "comments": [
@@ -57,7 +57,7 @@ let books = [
         "img": "./assets/img/der_schwarm.png",
         "likes": 973,
         "liked": false,
-        "price": 15.00,
+        "price": 14.99,
         "publishedYear": 2005,
         "genre": "Romane",
         "comments": [

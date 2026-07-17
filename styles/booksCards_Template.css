@@ -113,6 +113,7 @@
         .comments_table {
             width: 98%;
             padding-top: 4px;
+            padding-bottom: 4px;
 
             th {
                 vertical-align: top;
