@@ -27,7 +27,6 @@ function addNewComment(booksIndex) {
 
     renderBooksCards(booksIndex);
     newCommentRef.value = "";
-
 }
 
 function booksCardsTemplate(booksIndex) {
@@ -37,12 +36,15 @@ function booksCardsTemplate(booksIndex) {
                 <h3>${books[booksIndex].name}</h3>
             </div>
             <div class="bookcard_img">
-                <img src="./assets/icons/book.png" alt="Image of the book">
+                <img src="${books[booksIndex].img}" alt="Bookcover of ${books[booksIndex].name}">
             </div>
             <div class="bookcard_infos">
                 <div class="price_tag">
                     <h4>${books[booksIndex].price}</h4>
-                    <p>${books[booksIndex].likes}</p>
+                    <div class="likes">    
+                        <p>${books[booksIndex].likes}</p>
+                        <button class="like_button" id="like_button"><img src="./assets/icons/heart_line.png" alt="Like Button"></button>
+                    </div>
                 </div>
                 <div class="info_table">
                     <table>
@@ -62,13 +64,14 @@ function booksCardsTemplate(booksIndex) {
                 </div>
             </div>
             <div class="bookcards_comments">
-                <h5>Kommentare:</h5>
-                ${getBookComments(booksIndex)}
+                <h4>Kommentare:</h4>
+                <div class="table_wrapper">
+                    ${getBookComments(booksIndex)}
+                </div>
             </div>
             <div class="comment_input">
                 <input id="new_comment_input${booksIndex}" type="text" placeholder="dein Kommentar">
                 <button onclick="addNewComment(${booksIndex})" class="send_comment_button"><img src="./assets/icons/send_comment.png" alt="send comment"></button>
-                
             </div>
         </div>
     `
@@ -76,11 +79,11 @@ function booksCardsTemplate(booksIndex) {
 
 function bookCommentsTemptlate(commentsIndex, booksIndex) {
     return /*html*/`
-        <table class="comments_table">
-            <tr>
-                <th>${books[booksIndex].comments[commentsIndex].name}</th>
-                <td>${books[booksIndex].comments[commentsIndex].comment}</td>
-            </tr>
-        </table>
+            <table class="comments_table">
+                <tr>
+                    <th>${books[booksIndex].comments[commentsIndex].name}</th>
+                    <td>${books[booksIndex].comments[commentsIndex].comment}</td>
+                </tr>
+            </table>
     `
 }
