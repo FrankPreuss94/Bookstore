@@ -3,20 +3,20 @@ function renderBooksCards() {
     booksCardsRef.innerHTML = "";
     for (let booksIndex = 0; booksIndex < books.length; booksIndex++) {
         booksCardsRef.innerHTML += booksCardsTemplate(booksIndex);
+        renderBookComments(booksIndex);
     }
 }
 
-function getBookComments(booksIndex) {
-    let bookCommentsRef = ""
+function renderBookComments(booksIndex) {
+    let bookCommentsRef = document.getElementById(`comments_table${booksIndex}`);
+    bookCommentsRef.innerHTML = "";
     for (let commentsIndex = 0; commentsIndex < books[booksIndex].comments.length; commentsIndex++) {
-        bookCommentsRef += bookCommentsTemptlate(commentsIndex, booksIndex);
+        bookCommentsRef.innerHTML += bookCommentsTemptlate(commentsIndex, booksIndex);
     }
-    return bookCommentsRef;
 }
 
 function addNewComment(booksIndex) {
     let newCommentRef = document.getElementById(`new_comment_input${booksIndex}`);
-
     if (newCommentRef.value != "") {
         let newComment = {
             name: "Guest",
@@ -25,7 +25,7 @@ function addNewComment(booksIndex) {
         books[booksIndex].comments.unshift(newComment);
     }
 
-    renderBooksCards(booksIndex);
+    renderBookComments(booksIndex);
     newCommentRef.value = "";
 }
 
@@ -65,8 +65,9 @@ function booksCardsTemplate(booksIndex) {
             </div>
             <div class="bookcards_comments">
                 <h4>Kommentare:</h4>
-                <div class="table_wrapper">
-                    ${getBookComments(booksIndex)}
+                <div class="table_wrapper" id="comments_table${booksIndex}">
+                    <!-- hier ändern!!!!!!!!!!!!!!!!!!!! -->
+
                 </div>
             </div>
             <div class="comment_input">
