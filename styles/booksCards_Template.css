@@ -1,24 +1,26 @@
 .bookcard {
     height: 650px;
-    width: 400px;
+    width: clamp(275px, 70dvw, 400px);
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     background-color: #33658A;
     border-radius: 24px;
-
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     padding: 1rem;
 
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
 .bookcard_header {
     width: 100%;
     border-bottom: 2px solid #142C49;
     padding-bottom: 8px;
+
+    h3 {
+        font-size: clamp(12px, 3.75dvw, 20px);
+    }
 }
 
 .bookcard_img {
@@ -27,15 +29,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
     border-bottom: 2px solid #142C49;
-
     padding-top: 8px;
     padding-bottom: 8px;
 
     img {
         height: 250px;
-
         box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     }
 }
@@ -45,8 +44,8 @@
 
     padding-top: 8px;
     padding-bottom: 8px;
-
     border-bottom: 2px solid #142C49;
+    font-size: clamp(12px, 3.75dvw, 16px);
 
     .price_tag {
         display: flex;
@@ -63,7 +62,6 @@
                 background: none;
                 border: none;
                 cursor: pointer;
-
                 padding: 0;
 
                 img {
@@ -78,7 +76,7 @@
         tr {
             th {
                 text-align: start;
-                width: 150px;
+                width: clamp(100px, 31.25dvw, 150px);
             }
         }
     }
@@ -87,7 +85,7 @@
 .bookcards_comments {
     height: 200px;
     width: 100%;
-
+    font-size: clamp(12px, 3.75dvw, 16px);
     padding-top: 8px;
     margin-bottom: 8px;
 
@@ -101,7 +99,6 @@
     .table_wrapper {
         height: 120px;
         margin-top: 4px;
-
         overflow-y: scroll;
         scrollbar-width: thin;
         scrollbar-color: #33658A #142C49;
@@ -118,7 +115,7 @@
             th {
                 vertical-align: top;
                 text-align: start;
-                width: 150px;
+                width: clamp(100px, 31.25dvw, 150px);
             }
 
         }
@@ -143,7 +140,6 @@
         background-color: #142C49;
         border: none;
         border-radius: 8px;
-
         box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     }
 
@@ -151,7 +147,6 @@
         background: none;
         border: none;
         cursor: pointer;
-
         padding: 0;
 
         img {

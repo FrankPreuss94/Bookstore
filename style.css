@@ -18,35 +18,48 @@ header {
 
     display: flex;
     align-items: center;
+    justify-content: center;
 
-    .logo_wrapper {
-        display: flex;
-        padding-left: 2rem;
-        gap: 1rem;
+    .header_wrapper {
+        width: 100%;
+        max-width: 1440px;
 
-        h2 {
-            font-size: 33px;
-            color: #e8e5da;
-        }
+        .logo_wrapper {
+            display: flex;
+            padding-left: 2rem;
+            gap: 1rem;
 
-        img {
-            height: 2.5rem;
-            width: 2.5rem;
+            h2 {
+                font-size: 33px;
+                color: #e8e5da;
+            }
+
+            img {
+                height: 2.5rem;
+                width: 2.5rem;
+            }
         }
     }
 }
 
 main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     flex: 1;
+
     background-color: #142C49;
     padding: 2rem;
 
     h1 {
         font-size: 48px;
         color: #e8e5da;
+        text-align: center;
     }
 
     .books_section {
+        max-width: 1440px;
+
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
@@ -58,4 +71,13 @@ main {
 footer {
     height: 5rem;
     background-color: #33658a;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    img {
+        width: 20px;
+    }
 }

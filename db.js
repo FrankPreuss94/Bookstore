@@ -91,4 +91,60 @@ let books = [
             },
         ]
     },
+    {
+        "name": "Cthulhus Ruf",
+        "author": "H. P. Lovecraft",
+        "img": "./assets/img/cthulhus_ruf.png",
+        "likes": 666,
+        "liked": false,
+        "price": 12.99,
+        "publishedYear": 1928,
+        "genre": "Horror",
+        "comments": [
+            {
+                "name": "Horror-Fan23",
+                "comment": "Klassiker des Horrors"
+            },
+            {
+                "name": "Willi",
+                "comment": "echt gruselig!"
+            },
+        ]
+    },
+    {
+        "name": "Es",
+        "author": "Stephen King",
+        "img": "./assets/img/es_stephen_king.png",
+        "likes": 233,
+        "liked": false,
+        "price": 17.99,
+        "publishedYear": 1986,
+        "genre": "Horror",
+        "comments": [
+            {
+                "name": "Timmy",
+                "comment": "Ich habe Albträume"
+            },
+            {
+                "name": "Markus",
+                "comment": "Ein Meisterwerk"
+            },
+        ]
+    },
+    {
+        "name": "Der Hobbit",
+        "author": "J. R. R. Tolkien",
+        "img": "./assets/img/der_hobbit.png",
+        "likes": 743,
+        "liked": false,
+        "price": 19.99,
+        "publishedYear": 1937,
+        "genre": "Fantasy",
+        "comments": [
+            {
+                "name": "Marvin",
+                "comment": "Eines meiner Lieblingsbücher"
+            },
+        ]
+    }
 ]
