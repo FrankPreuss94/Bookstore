@@ -1,7 +1,7 @@
 let heartIcon = "";
 
 function renderBooksCards() {
-    let booksCardsRef = document.getElementById("books_section");
+    const booksCardsRef = document.getElementById("books_section");
     booksCardsRef.innerHTML = "";
     for (let booksIndex = 0; booksIndex < books.length; booksIndex++) {
         booksCardsRef.innerHTML += booksCardsTemplate(booksIndex);
@@ -11,7 +11,7 @@ function renderBooksCards() {
 }
 
 function renderLikes(booksIndex) {
-    let likesRef = document.getElementById(`likes${booksIndex}`)
+    const likesRef = document.getElementById(`likes${booksIndex}`)
     if (books[booksIndex].liked) {
         heartIcon = "heart_filled.png";
     } else {
@@ -21,7 +21,7 @@ function renderLikes(booksIndex) {
 }
 
 function renderBookComments(booksIndex) {
-    let bookCommentsRef = document.getElementById(`comments_table${booksIndex}`);
+    const bookCommentsRef = document.getElementById(`comments_table${booksIndex}`);
     bookCommentsRef.innerHTML = "";
     for (let commentsIndex = 0; commentsIndex < books[booksIndex].comments.length; commentsIndex++) {
         bookCommentsRef.innerHTML += bookCommentsTemptlate(commentsIndex, booksIndex);
@@ -40,9 +40,9 @@ function likeButton(booksIndex) {
 }
 
 function addNewComment(booksIndex) {
-    let newCommentRef = document.getElementById(`new_comment_input${booksIndex}`);
+    const newCommentRef = document.getElementById(`new_comment_input${booksIndex}`);
     if (newCommentRef.value != "") {
-        let newComment = {
+        const newComment = {
             name: "Guest",
             comment: newCommentRef.value
         }
