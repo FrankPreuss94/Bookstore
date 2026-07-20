@@ -136,7 +136,7 @@ let books = [
         "author": "J. R. R. Tolkien",
         "img": "./assets/img/der_hobbit.png",
         "likes": 743,
-        "liked": false,
+        "liked": true,
         "price": 19.99,
         "publishedYear": 1937,
         "genre": "Fantasy",
